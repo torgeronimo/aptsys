@@ -1,18 +1,10 @@
-import { createContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import type { Session, User } from '@supabase/supabase-js'
+import { useEffect, useRef, useState, type ReactNode } from 'react'
+import type { Session } from '@supabase/supabase-js'
 import { supabase } from '@/lib/supabase'
-
-interface AuthContextValue {
-  session: Session | null
-  user: User | null
-  loading: boolean
-  signOut: () => Promise<void>
-}
+import { AuthContext } from '@/contexts/auth-context'
 
 const INACTIVITY_TIMEOUT = 30 * 60 * 1000 // 30 minutes
 const ACTIVITY_EVENTS = ['mousemove', 'mousedown', 'keydown', 'touchstart', 'scroll'] as const
-
-export const AuthContext = createContext<AuthContextValue | null>(null)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
