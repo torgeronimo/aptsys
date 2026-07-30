@@ -17,8 +17,11 @@ import {
   Users,
   Receipt,
   LogOut,
+  Settings,
 } from 'lucide-react'
+import { useState } from 'react'
 import { useAuth } from '@/hooks/useAuth'
+import { SettingsDialog } from '@/components/layout/SettingsDialog'
 
 const navItems = [
   { label: 'Dashboard', to: '/dashboard', icon: LayoutDashboard },
@@ -31,21 +34,22 @@ const navItems = [
 
 export function AppSidebar() {
   const { user, signOut } = useAuth()
-  
+  const [settingsOpen, setSettingsOpen] = useState(false)
 
   return (
-    <Sidebar>
-      <SidebarHeader>
-        <SidebarMenu>
-          <SidebarMenuItem>
-            <div className="flex items-center gap-2 px-2 py-1">
-              <Building2 className="h-6 w-6 text-primary" />
-              <span className="font-semibold text-base">AptSys</span>
-            </div>
-          </SidebarMenuItem>
-        </SidebarMenu>
-      </SidebarHeader>
-      <SidebarContent>
+    <>
+      <Sidebar>
+        <SidebarHeader>
+          <SidebarMenu>
+            <SidebarMenuItem>
+              <div className="flex items-center gap-2 px-2 py-1">
+                <Building2 className="h-6 w-6 text-primary" />
+                <span className="font-semibold text-base">AptSys</span>
+              </div>
+            </SidebarMenuItem>
+          </SidebarMenu>
+        </SidebarHeader>
+        <SidebarContent>
         <SidebarGroup>
           <SidebarGroupLabel>Navigation</SidebarGroupLabel>
           <SidebarGroupContent>
@@ -89,6 +93,12 @@ export function AppSidebar() {
             </div>
           </SidebarMenuItem>
           <SidebarMenuItem>
+            <SidebarMenuButton onClick={() => setSettingsOpen(true)} className="text-destructive hover:text-destructive">
+              <Settings className="h-4 w-4" />
+              <span>Settings</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
             <SidebarMenuButton onClick={signOut} className="text-destructive hover:text-destructive">
               <LogOut className="h-4 w-4" />
               <span>Sign Out</span>
@@ -96,6 +106,8 @@ export function AppSidebar() {
           </SidebarMenuItem>
         </SidebarMenu>
       </SidebarFooter>
-    </Sidebar>
+      <SettingsDialog open={settingsOpen} onOpenChange={setSettingsOpen} />
+      </Sidebar>
+    </>
   )
 }
