@@ -93,7 +93,7 @@ export function AppSidebar() {
             </div>
           </SidebarMenuItem>
           <SidebarMenuItem>
-            <SidebarMenuButton onClick={() => setSettingsOpen(true)} className="text-destructive hover:text-destructive">
+            <SidebarMenuButton onClick={() => setSettingsOpen(true)} >
               <Settings className="h-4 w-4" />
               <span>Settings</span>
             </SidebarMenuButton>
